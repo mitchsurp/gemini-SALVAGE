@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#050505">
+    <title>SALVAGE</title>
+    <style>
+        html, body {
+            background-color: #050505;
+            min-height: 100%;
+            height: auto;
+        }
+        body {
+            margin: 0;
+            padding: 10px;
+            color: #00FF66;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .card {
+            background: #111;
+            border: 1px solid #333;
+            margin: 5px;
+            padding: 15px;
+            width: 45%;
+            box-sizing: border-box;
+            border-radius: 8px;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+        .card-unit {
+            font-size: 1.2rem;
+            color: #666;
+            margin-left: 5px;
+        }
+        .card.wide {
+            width: 95%;
+            border-color: #00FF66;
+            margin-bottom: 15px;
+        }
+        .card.wide .card-value {
+            font-size: 5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="grid" class="grid">
+        <!-- Cards will be injected here -->
+    </div>
+
+    <script>
+        function updateData() {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', '/api/data', true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    var data = JSON.parse(xhr.responseText);
+                    var grid = document.getElementById('grid');
+                    var html = '';
+                    
+                    for (var i = 0; i < data.length; i++) {
+                        var item = data[i];
+                        if (item.state === "Not Found") continue;
+
+                        var isWide = item.entity_id.indexOf('progress') !== -1 || item.entity_id.indexOf('status') !== -1;
+                        var cleanName = item.friendly_name;
+
+                        html += '<div class="card ' + (isWide ? 'wide' : '') + '">';
+                        html += '  <div class="card-title">' + cleanName + '</div>';
+                        html += '  <div class="card-value">' + item.state + '<span class="card-unit">' + item.unit + '</span></div>';
+                        html += '</div>';
+                    }
+                    grid.innerHTML = html;
+                }
+            };
+            xhr.send();
+        }
+
+        updateData();
+        setInterval(updateData, 10000);
+
+        document.body.addEventListener('click', function() {
+            var el = document.documentElement;
+            var rfs = el.requestFullscreen || el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+            if (rfs) rfs.call(el);
+        });
+    </script>
+</body>
+</html>
