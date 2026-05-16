@@ -1,7 +1,5 @@
 # SALVAGE
 <img width="1422" height="725" alt="image" src="https://github.com/user-attachments/assets/5eb0f928-ac74-4dcf-b25f-c86c7274da16" />
-<img width="1422" height="725" alt="image" src="https://github.com/user-attachments/assets/59ba0ebb-356a-4b44-be8d-126eb69fd705" />
-
 Version 1.0
 
 SALVAGE is a minimal, high-contrast dashboard designed to repurpose decade-old tablets into functional 3D printer status displays. It was built specifically to rescue devices like the Verizon Ellipsis 7 (Android 5, Chrome 50) from becoming e-waste.
